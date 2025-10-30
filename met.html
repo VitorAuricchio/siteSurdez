@@ -1,0 +1,183 @@
+<!doctype html>
+
+<html lang ="pt-br">
+
+<head>
+	<title> Despertador Vibratório para Deficientes Auditivos - Metodologia</title>
+	<meta charset="utf-8">
+	<link href="css/ouvir.css" rel="stylesheet">
+</head>
+<body style="background-color:white";>
+<div id="topo">
+	<a href="index.html"  class="cima" id="home"> <img src="img/casa.png"></a>
+	<a href="index.html" class="cima" id="hometxt"> Página Inicial </a>
+	<a href="arduino.html" class="cima" id="robo"> <img src="img/robo.png"></a>
+	<a href="arduino.html" class="cima" id="robotxt"> Arduino </a> 
+	<a href="defaud.html" class="cima" id="aa"> <img src="img/aparelho-auditivo.png"></a>
+	<a href="defaud.html" class="cima" id="aatxt">  Deficiência Auditiva </a>
+	<a href="met.html" class="cima" id="desp"> <img src="img/despertadorv.png"></a>
+	<a style="color:darkblue" href="met.html" class="cima" id="desptxt"> Metodologia </a>
+	<a href="grupo.html" class="cima" id="grp"> <img src="img/grupo.png"></a>
+</div>
+<img src="img/despazul.png" id="azul">
+<div class="container">
+<h1> Nosso</h1><br> <h2>Projeto</h2>
+</div>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<div class="niveis">
+<h1>Despertador Vibratório</h1>
+</div>
+<div class="pp">
+<h1>Projeto</h1>
+</div>
+<div class="cinzinha">
+<br><br>
+<p id="proj">O projeto traz a confecção de um despertador vibratório com a utilização de arduino com a finalidade de trazer maior acessibilidade à pessoas com deficiência auditivas na hora de despertar de seus sonos, tendo em vista a grande dificuldades que muitos tem para a realização da atividade 
+sobredita, e a falta de produtos que auxiliam os indivíduos que sofrem de problemas auditivos, nos mercados da indústria tecnológica.</p>
+</div>
+<img src="img/proj.png" id="imgp">
+<br><br>
+<img src="img/metodologia.jpeg" id="metimg">
+<div class="matuti">
+<h1>Materiais Utilizados</h1>
+</div>
+<div class="cinzinha">
+<p id="materiais">Para poder desenvolver o despertador vibratório foram utilizados os seguintes
+materiais:<br><br>
+1. Arduino Mega 2560;<br>
+2. Display LCD 16x2; <br>     
+3. Fios de ligação;<br>
+4. Botão;<br>
+5. Motores de vibração 1027;<br>
+6. Protoboard com 830 pontos;<br>
+7. Bateria de lítio CR2032;<br>
+8. Módulo de relógio DS1302;<br>
+9. Caixa de Acrílico</p>
+</div>
+<div class="pelet">
+<h1>Etapas de Montagem e Parte Eletrônica</h1>
+</div>
+<div class="cinzinha2">
+<p id="etapas">Após obter os materiais requeridos montamos o despertador, montamos-o da seguinte maneira:<br><br>
+
+- Primeiramente foram presos os componentes na protoboard (botão, motores de
+vibração, display LCD 16x2).<br>
+-  Após foram utilizados os fios de ligação para conectar diretamente as conexões
+com os componentes até os pinos digitais do Arduino Mega.<br>
+- Para poder controlar o tempo através do Arduino IDE foi utilizado o módulo DS1302, também utilizamos fios de ligação, ambas as suas conexões foram conectadas diretamente aos pinos digitais.<br>
+- Para poder fornecer energia ao módulo foi utilizado uma bateria de lítio CR2032. <br>
+- Por último foram adicionados os motores de vibração, 1027.</p>
+</div>
+<div id="divcod">
+<p id="logica"> Lógica do Projeto <p> 
+<br>
+<p> #include <Wire.h><br>
+#include <LiquidCrystal.h>  //Importar a LCD library.<br>
+#include <virtuabotixRTC.h><br>
+virtuabotixRTC myRTC(2,3,4);<br>
+#include <EEPROM.h><br>
+const int rs = 13, en = 12, d4 = 8, d5 = 9, d6 = 10, d7 = 11;<br>
+LiquidCrystal lcd(rs, en, d4, d5, d6, d7); <br></p>
+<p id="comment">//bibliotecas necessárias para o funcionamento do display LCD  e o módulo de relógio<br></p><br>
+<p>
+const int btnChange = 5;<br>
+const int btnOK = 6;<br>
+const int btnMode = 7;<br>
+const int buzzer = 0;</p>
+<p id="comment">
+//Variáveis dos botões do projeto, conectados na porta 5, 11, 7 </p><br>
+<p>
+int M = 12;
+int D = 31;
+int Y = 2020;
+int day = 7;
+int h = 23;
+int m = 59; </p><br>
+<p id="comment">
+//  Variáveis relacionadas ao conteúdo de mês, dias do ano, ano, quantidade de dias da semana, quantidade de dias da semana , horas, minutos </p><br>
+<p>
+  pinMode(btnChange, INPUT_PULLUP);<br>
+  pinMode(btnOK, INPUT_PULLUP);<br>
+  pinMode(btnMode, INPUT_PULLUP);<br>
+  pinMode(buzzer, OUTPUT); </p>
+<p id="comment">
+// Comandos que vão fazer entrar os dados aplicados nos botões, e irá sair a vibração do motor. </p><br>
+<p>
+  lcd.begin(2, 16); </p>
+  <p id="comment">    
+  // Iniciar o  LCD </p><br>
+<p>
+  lcd.createChar(0, clockChar);<br>
+  lcd.createChar(1, alarmChar);<br>
+  lcd.createChar(2, dateChar);<br>
+  Serial.begin(9600);} <br> </p>
+  <p id="comment">
+  // Lógica de seleção de modo </p>	<br><p>
+  if (digitalRead(btnMode) == LOW) {<br>
+    mode++;<br>
+    Serial.println("Modo");<br>
+    if (mode == 4) {<br>
+      mode = 1;<br>
+    }<br>
+    submode = 0;<br>
+    lcd.clear();<br>
+    delay(200);<br>
+  } <br></p>
+   <p id="comment">
+  // Função para acionar o alarme</p><br><p>
+void alarm() {<br>
+  clockDisplay();<br>
+  digitalWrite(A15, HIGH);<br>
+  delay(300);<br>
+  digitalWrite(A15, LOW);<br>
+  delay(200);<br>
+}<br>
+</p>
+ <p id="comment">
+// Função para exibir o horário no LCD</p><br><p>
+void clockDisplay() {<br>
+  myRTC.updateTime();<br>
+  lcd.setCursor(0, 0);<br>
+  lcd.write((byte)0x00);<br>
+  lcd.setCursor(0, 1);<br>
+lcd.setCursor(0, 1);<br>
+  switch (myRTC.month) {<br>
+    case 1: lcd.print("Jan"); break;<br>
+    case 2: lcd.print("Fev"); break;<br>
+    case 3: lcd.print("Mar"); break;<br>
+    case 4: lcd.print("Abr"); break;<br>
+    case 5: lcd.print("Mai"); break;<br>
+    case 6: lcd.print("Jun"); break;<br>
+    case 7: lcd.print("Jul"); break;<br>
+    case 8: lcd.print("Ago"); break;<br>
+    case 9: lcd.print("Set"); break;<br>
+    case 10: lcd.print("Out"); break;<br>
+    case 11: lcd.print("Nov"); break;<br>
+    case 12: lcd.print("Dez"); break;<br>
+  }<br>
+</p><p id="comment">
+// Comando “caso” utilizado para modificar o mês que irá aparecer no LCD<br>
+// Função para o modo de configuração do alarme</p><br><br>
+<p>void alarmMode() {</p>
+<p id="comment">
+  // ... (Código remanescente para o modo de configuração do alarme)<br>
+}<br>
+// Função para atualizar data e hora no RTC<br>
+void updateRTC() {<br>
+  // ... (Código remanescente para a atualização da data e hora)<br>
+}</p>
+</div>
+<div> 
+<p id="ultimo">Para poder realizar o projeto foram utilizadas diversas bibliotecas, dentre essas
+podemos citar LiquidCrystal (controle do painel LCD) e virtuabotixRTC (controle do módulo DS1302).<br><br> Projeto idealizado, por duas integrantes do grupo no ano de 2022, em sua respectiva escola, com ajuda  na parte da criação dos códigos, pelo colega de sala de aula Lucas Cecchin Uliana.</p>
+</div>
+<br>
+<img src="img/senai.jpg" id="senaim">
+<img src="img/tramoia.png" id="tramontinam">
+<br>
+</body>
+
+<footer>
+</footer>
+
+</html>
